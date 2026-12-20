@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Squadio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(235deg, #121013 0%, #201E6D 25%, #524497 55%, #831458 80%, #632277 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 60px;
+            background-color: rgba(25, 20, 28, 0.85);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 25px;
+        }
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #2d3e81, #880d51);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+        .nav-links li a {
+            display: inline-block;
+            text-decoration: none;
+            color: whitesmoke;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+        .nav-links li a:hover {
+            color: #f7037d;
+            transform: translateY(-2px);
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn-login {
+            background: transparent;
+            color: white;
+            border: 1px solid #6B75B2;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            transition: 0.2s ease;
+        }
+        .btn-login:hover {
+            background: rgba(107, 117, 178, 0.2);
+            transform: translateY(-1px);
+        }
+        .btn-create {
+            background: linear-gradient(90deg, #D1619F, #AD2D84);
+            color: white;
+            border: none;
+            padding: 9px 20px;
+            border-radius: 45px;
+            font-size: 14px;
+            transition: 0.2s ease;
+        }
+        .btn-create:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .intro {
+            text-align: center;
+            margin: 40px 0;
+            font-size: large;
+        }
+        .intro-text {
+            text-align: center;
+            padding: 10px;
+            font-size: medium;
+        }
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 50px;
+            gap: 30px;
+        }
+        .hero-text {
+            width: 50%;
+        }
+        .small-tag {
+            color: #D1619F;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .hero-text h1 {
+            font-size: 42px;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+        .hero-text h1 span {
+            color: #D1619F;
+        }
+        .desc {
+            color: #b0b7c3;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+        .hero-text a {
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        .hero-box {
+            width: 45%;
+            background-color: #161a2b;
+            border: 1px solid #2c3354;
+            border-radius: 15px;
+            padding: 20px;
+        }
+        .box-heading {
+            color: #D1619F;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .card {
+            background-color: #0d0f1a;
+            border: 1px solid #252b47;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 12px;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+        }
+        .card h4 {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+        .card p {
+            color: #9aa3b8;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .tag {
+            display: inline-block;
+            background-color: #232946;
+            color: #d6dcf0;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-right: 5px;
+        }
+        .feed-section {
+            padding: 30px 50px;
+        }
+        .feed-section h2 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 26px;
+        }
+        .post-row {
+            display: flex;
+            gap: 20px;
+        }
+        .post-box {
+            flex: 1;
+            background-color: #161a2b;
+            border: 1px solid #2c3354;
+            border-radius: 12px;
+            padding: 18px;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+        .post-box:hover {
+            transform: translateY(-4px);
+        }
+        .post-box h3 {
+            color: white;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        .post-box p {
+            color: #9aa3b8;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .media-box {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 1px solid #2c3354;
+        }
+        iframe {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 1px solid #2c3354;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #8c96a8;
+            border-top: 1px solid #252b47;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="#" class="logo">
+            <div class="logo-icon">🎮</div>
+            <span>Squadio</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#">Feed</a></li>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Squad Finder</a></li>
+            <li><a href="#">Tournaments</a></li>
+            <li><a href="#">Profile</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="btn-login">Log in</button>
+            <button class="btn-create">Create post</button>
+        </div>
+    </header>
+
+    <div class="intro"><h1>Welcome to Squadio</h1></div>
+    <p class="intro-text">Squadio is your ultimate gaming hub, connecting gamers from around the world. Join our community to find squads, participate in tournaments, and share your gaming experiences.</p>
+
+    <div class="hero">
+        <div class="hero-text">
+            <p class="small-tag">Gaming Community Hub</p>
+            <h1>Find your squad, share your clips, rule your <span>game hub.</span></h1>
+            <p class="desc">
+                Join game communities, upvote posts, discover tournaments and find teammates by rank and region.
+            </p>
+            <a href="#posts" class="btn-create">Explore Feed</a>
+            <a href="#posts" class="btn-login">Find Squad</a>
+        </div>
+
+        <div class="hero-box">
+            <p class="box-heading">LIVE FEED</p>
+
+            <div class="card">
+                <h4>Best Valorant controller setup for Lotus?</h4>
+                <p>Players are comparing smoke timings and post-plant lineups.</p>
+                <span class="tag">Valorant</span>
+                <span class="tag">Strategy</span>
+            </div>
+
+            <div class="card">
+                <h4>Need 2 for ranked tonight</h4>
+                <p>Mumbai server, Gold-Plat lobby, 8 PM to 11 PM.</p>
+                <span class="tag">Squad Finder</span>
+                <span class="tag">Asia</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="feed-section" id="posts">
+        <h2>Popular Posts</h2>
+
+        <div class="post-row">
+            <div class="post-box">
+                <h3>Valorant Ranked</h3>
+                <p>Looking for a good Supporter and rusher.</p>
+            </div>
+
+            <div class="post-box">
+                <h3>GTA V Heist</h3>
+                <p>Need 2 teammates for Cayo Perico finale tonight.</p>
+            </div>
+
+            <div class="post-box">
+                <h3>Tekken 8</h3>
+                <p>Best beginner combos for KAZUYA on keyboard?</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="feed-section" id="posts">
+        <h2>Popular Posts & Clips</h2>
+
+        <div class="post-row">
+            <div class="post-box">
+                <img src="https://imgs.search.brave.com/DtceFqZ-p8bTuazYgclHYuoPjeCSU50CwmPY3nPtrLg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJjYXQuY29t/L3cvZnVsbC80LzMv/YS8xODY5MDQxLTM4/NDB4MjE2MC1kZXNr/dG9wLTRrLXZhbG9y/YW50LXdhbGxwYXBl/ci5qcGc" alt="Valorant Setup" class="media-box">
+                <h3>Valorant Ranked</h3>
+                <p>Looking for a good smokes player for Mumbai server.</p>
+            </div>
+
+            <div class="post-box">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/zEBwGDfR8yM?si=ppEHoG0yPAc7Q1cx" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <h3>GTA V Heist Clip</h3>
+                <p>Clean getaway from Cayo Perico finale tonight.</p>
+            </div>
+
+            <div class="post-box">
+                <img src="https://imgs.search.brave.com/EoF35yv7CpXtHv05hVhc8XHdozaY76E7xbv-N-JXjic/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJhY2Nlc3Mu/Y29tL2Z1bGwvMTI1/MTY2MzAuanBn" alt="Tekken 8" class="media-box">
+                <h3>Tekken 8</h3>
+                <p>Best beginner combos for KING on controller.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2023 Squadio. All rights reserved. Ownership of the content belongs to DeadlyKiller_473</p>
+    </footer>
+</body>
+</html>
